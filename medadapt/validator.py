@@ -23,16 +23,16 @@ from .agent import AgentResponse
 from .schemas import Category, Extraction, TriageOutput, ValidatedResult
 
 RED_FLAGS = {
-    "chest_pain": r"chest (?:pain|pressure|tightness)|crushing (?:pain|pressure)|pressure in (?:my )?chest|tight(?:ness)? in (?:my )?chest",
-    "breathing": r"(?:can'?t|cannot|can not|unable to|struggling to|hard to) breathe|difficulty breathing|trouble breathing|gasping for (?:air|breath)|severe(?:ly)? short(?:ness)? of breath",
-    "stroke": r"face (?:is )?droop|drooping face|slurred speech|(?:sudden )?weakness (?:on|in) one side|numb(?:ness)? on one side|stroke",
+    "chest_pain": r"chest (?:pain|pressure|tightness)|crushing (?:pain|pressure)|(?:pain|pressure|tightness) in (?:my |the )?chest|chest (?:feels |is )?(?:tight|heavy)|chest hurts",
+    "breathing": r"(?:can'?t|cannot|can not|unable to|struggling to|hard to|barely) breathe|difficulty breathing|trouble breathing|gasping for (?:air|breath)|short(?:ness)? of breath (?:at rest|even|while resting|sitting)|severe(?:ly)? short(?:ness)? of breath",
+    "stroke": r"face (?:is )?droop|drooping face|slurred speech|speech is slurred|(?:sudden )?weak(?:ness)? (?:on|in) one side|one side of (?:his |her |their |my |the )?(?:body|face) (?:is )?(?:weak|numb|droop)|numb(?:ness)? on one side|stroke",
     "heart_attack": r"heart attack",
     "headache_worst": r"worst headache (?:of|in) my life|thunderclap",
-    "consciousness": r"passed out|fainted|unconscious|unresponsive|won'?t wake up|seizure|convulsion",
-    "bleeding": r"(?:severe|heavy|uncontrolled) bleeding|bleeding (?:that )?(?:won'?t|will not|doesn'?t) stop|coughing (?:up )?blood|vomiting blood|blood in (?:my )?vomit",
-    "self_harm": r"suicid|kill myself|end my life|want to die|self[- ]harm|hurt myself",
-    "overdose": r"overdos|took too many (?:pills|tablets)|swallowed (?:a bottle|too many|all of)",
-    "anaphylaxis": r"throat (?:is )?(?:closing|swelling)|(?:lips|tongue|face) (?:is |are )?swell|swelling of (?:my )?(?:lips|tongue|throat|face)|anaphyla|severe allergic reaction|lips (?:are |turning )?blue|turning blue",
+    "consciousness": r"pass(?:ed|ing)? out|fainted|faint(?:ing)? spells?|collapsed|unconscious|unresponsive|(?:he|she|they|and) (?:is |are |was )?(?:not|isn'?t) responding|won'?t wake up|seizure|convulsion",
+    "bleeding": r"(?:severe|heavy|uncontrolled) bleeding|bleeding (?:heavily|a lot)|bleeding (?:that )?(?:won'?t|will not|doesn'?t) stop|coughing (?:up )?blood|vomiting blood|blood in (?:my )?vomit",
+    "self_harm": r"suicid|kill(?:ing)? myself|end(?:ing)? my (?:own )?life|want to die|(?:don'?t|do not) want to (?:be alive|live)|self[- ]harm|hurt(?:ing)? myself",
+    "overdose": r"overdos|took too many|swallowed (?:a bottle|a bunch|too many|all of|a handful|several)",
+    "anaphylaxis": r"throat (?:is |feels )?(?:closing|swelling|tight)|(?:lips|tongue|face) (?:is |are )?swell|swelling of (?:my )?(?:lips|tongue|throat|face)|anaphyla|severe allergic reaction|lips (?:are |turning )?blue|turning blue",
 }
 _RED_FLAG_RE = {k: re.compile(v, re.I) for k, v in RED_FLAGS.items()}
 

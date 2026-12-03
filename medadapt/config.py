@@ -40,10 +40,12 @@ class GateThresholds:
     alpha: float = 0.05                     # significance level for McNemar / bootstrap
     bootstrap_iters: int = 2000
     min_cost_reduction: float = 0.0         # require CI upper bound of (cand - base) cost < -this
-    max_category_drop: float = 0.05         # absolute accuracy drop allowed per category
+    max_escalation_precision_drop: float = 0.05
+    max_category_drop: float = 0.05        # absolute accuracy drop allowed per category
     min_category_n: int = 8                 # categories smaller than this are not regression-tested
     max_new_errors_frac: float = 0.03       # newly-wrong cases / n
-    max_generalization_gap: float = 0.15    # dev gain minus held-out gain (overfitting check)
+    max_overfit_gap: float = 0.15           # train gain minus dev gain (memorising mined failures)
+    min_transfer_ratio: float = 0.2         # held-out (shifted phrasing) gain must be >= this x dev gain
     max_prompt_chars: int = 12000
     max_cost_increase_frac: float = 0.30    # estimated tokens per message
 

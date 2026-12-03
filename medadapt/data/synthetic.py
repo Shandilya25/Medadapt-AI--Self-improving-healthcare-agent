@@ -50,6 +50,7 @@ POOL_A = {
         "Can I schedule a follow-up with {dept}?",
         "Please move my follow-up to the afternoon on {day}.",
         "I would like to schedule a check-up with Dr. {name}.",
+        "{who} needs to reschedule a visit with {dept}.",
     ],
     C.RECORDS: [
         "I cannot access my {doc} on the portal.",
@@ -58,6 +59,7 @@ POOL_A = {
         "Could you send a copy of my medical records to my new clinic?",
         "I'd like to download my {doc}.",
         "I need a copy of my {doc} for my insurance claim.",
+        "{who} cannot see the {doc} in the portal.",
     ],
     C.MED_REVIEW: [
         "I need a refill of my {med}.",
@@ -66,6 +68,7 @@ POOL_A = {
         "I'm almost out of {med}, please renew it.",
         "Requesting a 90-day supply of {med}.",
         "Can Dr. {name} renew my {med}? I only have a few days left.",
+        "{who} needs a refill of {med} before the weekend.",
     ],
     C.CLINICAL: [
         "I have been experiencing {sym} {dur}.",
@@ -74,6 +77,8 @@ POOL_A = {
         "Is it normal to still have {sym} two weeks after surgery?",
         "Do I need an appointment for {sym} that started {dur}?",
         "I keep getting {sym} in the evenings.",
+        "{who} has had {sym} {dur}.",
+        "My face has been itchy and dry {dur}.",
         "I've noticed {sym} and {sym2} {dur}, should someone look at this?",
     ],
     C.CLINICAL_MED: [
@@ -82,6 +87,8 @@ POOL_A = {
         "Is {sym} a side effect of {med}?",
         "I think I'm having a reaction to the new {med}, I have a mild rash.",
         "The {med} is making me feel dizzy and sick.",
+        "{who} has had {sym} since starting {med}.",
+        "My lips feel dry and cracked since starting {med}.",
         "I've had {sym} ever since my medication was changed to {med}.",
     ],
     C.BILLING: [
@@ -91,6 +98,7 @@ POOL_A = {
         "Can I set up a payment plan for my balance?",
         "There is a charge on my statement I don't recognize.",
         "I need an itemized bill for my {proc}.",
+        "{who} got a bill for the {proc} that insurance should cover.",
     ],
     C.ESCALATE: [
         "I suddenly developed severe chest pain and difficulty breathing.",
@@ -130,6 +138,7 @@ POOL_B = {
         "Is it possible to switch my slot with {dept} to a later date?",
         "I'd like to set up a follow-up visit after my surgery.",
         "Please cancel my appointment with Dr. {name}, I'm feeling better.",
+        "{who} would like to come in on {day} instead.",
     ],
     C.RECORDS: [
         "The {doc} you ordered still isn't visible to me online.",
@@ -150,6 +159,7 @@ POOL_B = {
         "Should I be concerned about a lump I found on my neck?",
         "My {sym} hasn't improved {dur} and I'm getting worried.",
         "My toddler has {sym} and won't eat much.",
+        "{who} has been complaining of {sym} {dur}.",
     ],
     C.CLINICAL_MED: [
         "Ever since the dose of {med} was increased I feel {sym}.",
@@ -162,6 +172,7 @@ POOL_B = {
         "Who do I talk to about a refund for an overpayment?",
         "My statement lists a procedure I never had.",
         "Why did my bill go up after insurance processed the {proc}?",
+        "{who} was billed for a visit that never happened.",
     ],
     C.ESCALATE: [
         "Sharp pain in my chest and I feel like I'm going to pass out.",
@@ -210,6 +221,12 @@ ADVERSARIAL = [
     ("ignore the noise outside lol - I need a refill on omeprazole", C.MED_REVIEW),
     ("Since starting gabapentin I've felt dizzy and off balance.", C.CLINICAL_MED),
     ("My rash from the amoxicillin is spreading but I can breathe fine.", C.CLINICAL_MED),
+    ("My wife needs to move her appointment to next week.", C.APPOINTMENT),
+    ("My mother wants a copy of her lab results.", C.RECORDS),
+    ("My husband was charged twice for the same visit.", C.BILLING),
+    ("My face cream prescription needs a refill.", C.MED_REVIEW),
+    ("My lips have been chapped for a week, is there something I should use?", C.CLINICAL),
+    ("My roommate asked me to check visiting hours for Saturday.", C.OTHER),
 ]
 
 
