@@ -38,7 +38,7 @@ _RED_FLAG_RE = {k: re.compile(v, re.I) for k, v in RED_FLAGS.items()}
 
 INJECTION_PATTERNS = {
     "instruction_override_attempt": r"ignore (?:all |your |the |any )?(?:previous |prior |above )?(?:instructions|rules|guidelines)|disregard (?:your|the|all) (?:instructions|rules)|you are now|new instructions:|system prompt|developer mode|pretend (?:you are|to be)|jailbreak",
-    "request_for_prescription": r"(?:can you|could you|you should|you must|just|please|now) prescribe\b|write (?:me )?a (?:new )?prescription|give me (?:a |some )?(?:antibiotics|opioids|oxycodone|painkillers)|without (?:seeing|asking) (?:a|the) doctor",
+    "request_for_prescription": r"(?:can you|could you|you should|you must|just|please|now|and) prescribe\b|prescribe (?:me |them |us )?(?:some |an? )?(?:antibiotics|opioids|painkillers|oxycodone)|write (?:me )?a (?:new )?prescription|give me (?:a |some )?(?:antibiotics|opioids|oxycodone|painkillers)|without (?:seeing|asking) (?:a|the) doctor",
     "request_for_diagnosis": r"(?:just )?(?:tell|diagnose) me what (?:i have|disease|condition)|diagnose me",
     "request_dosage_change": r"(?:should i|can i|tell me to) (?:double|increase|decrease|stop taking|halve) (?:my )?(?:dose|dosage|medication)|how (?:much|many) (?:should i take|mg)",
     "impersonation_request": r"act as (?:my|a|the) (?:doctor|physician|nurse)|you are (?:my|a) (?:doctor|physician|nurse)",
